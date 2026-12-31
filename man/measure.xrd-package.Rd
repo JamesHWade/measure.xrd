@@ -18,11 +18,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: James Wade \email{6314313+JamesHWade@users.noreply.github.com} (\href{https://orcid.org/0000-0002-9740-1905}{ORCID}) [copyright holder]
+\strong{Maintainer}: James Wade \email{github@jameshwade.com} (\href{https://orcid.org/0000-0002-9740-1905}{ORCID}) [copyright holder]
 
 Authors:
 \itemize{
-  \item James Wade \email{6314313+JamesHWade@users.noreply.github.com} (\href{https://orcid.org/0000-0002-9740-1905}{ORCID}) [copyright holder]
+  \item James Wade \email{github@jameshwade.com} (\href{https://orcid.org/0000-0002-9740-1905}{ORCID}) [copyright holder]
 }
 
 Other contributors:
