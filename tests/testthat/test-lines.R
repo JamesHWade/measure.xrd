@@ -233,3 +233,23 @@ test_that("inputs that cannot be used are rejected", {
     "one curve"
   )
 })
+
+test_that("a line is located from its own points only", {
+  # The valley between these two is above half height
+  close <- simulated_pattern(c(30, 30.13), c(100, 99), sd = 0.05)
+  record <- pattern_record(close$angle, close$intensity)
+  lines <- tidy(xrd_lines(record, cu_ka1(), 1, 0, fit_top = 0.5))
+
+  expect_equal(nrow(lines), 2)
+  expect_lt(max(abs(lines$two_theta_deg - c(30, 30.13))), 0.02)
+  expect_equal(lines$status, c("overlapped", "overlapped"))
+})
+
+test_that("a fit that would reach the background is rejected", {
+  pattern <- simulated_pattern(c(30, 50), c(100, 100))
+  record <- pattern_record(pattern$angle, pattern$intensity)
+
+  expect_error(xrd_lines(record, cu_ka1(), 1, 0, fit_top = 1), "0 and 0.5")
+  lines <- tidy(xrd_lines(record, cu_ka1(), 1, 0, fit_top = 0.5))
+  expect_equal(lines$two_theta_deg, c(30, 50), tolerance = 1e-6)
+})

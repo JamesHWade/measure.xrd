@@ -14,12 +14,14 @@
 #' @param min_distance Smallest distance between two lines, in degrees
 #'   \eqn{2\theta}. Of two closer maxima, the more prominent one is kept.
 #' @param fit_top Fraction of the prominence, measured down from the top, used
-#'   to locate the line. Use `0` to report the highest point instead.
+#'   to locate the line, from 0 to 0.5. Below half height a parabola no longer
+#'   describes a line. Use `0` to report the highest point instead.
 #' @param curve_id Which curve to use when the record holds more than one.
 #'
 #' @section Position:
 #' A parabola is fitted by least squares to the points around the highest one
 #' that lie within `fit_top` of the prominence, and its vertex is the position.
+#' The points stop at the lowest one before a neighboring line.
 #' With fewer than four such points, or a vertex outside them, the highest point
 #' is reported and `position_method` is `"highest point"`. In a finely sampled
 #' pattern that usually means a noise spike. Raise `min_prominence` to drop it.
@@ -109,7 +111,7 @@ xrd_lines <- function(
     cli::cli_abort("{.arg min_prominence} must be greater than 0.")
   }
   rlang::check_number_decimal(min_distance, min = 0, allow_infinite = FALSE)
-  rlang::check_number_decimal(fit_top, min = 0, max = 1)
+  rlang::check_number_decimal(fit_top, min = 0, max = 0.5)
 
   curve <- one_curve(record, curve_id)
   pattern <- curve$.measures[[1]]
@@ -193,8 +195,21 @@ detect_lines <- function(x, y, min_prominence, min_distance, fit_top) {
     y[match(peaks[["prominence_right_base"]], x)]
   )
   prominence <- y[apex] - bases
+  valleys <- vapply(
+    seq_len(max(length(apex) - 1L, 0L)),
+    function(i) apex[i] - 1L + which.min(y[apex[i]:apex[i + 1L]]),
+    numeric(1)
+  )
+  from <- c(1L, valleys)
+  to <- c(valleys, length(y))
   tops <- lapply(seq_along(apex), function(i) {
-    locate_top(x, y, apex[i], y[apex[i]] - fit_top * prominence[i])
+    own <- from[i]:to[i]
+    locate_top(
+      x[own],
+      y[own],
+      apex[i] - from[i] + 1L,
+      y[apex[i]] - fit_top * prominence[i]
+    )
   })
   tibble::tibble(
     line = seq_along(apex),

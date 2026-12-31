@@ -28,7 +28,8 @@ because the right value depends on the counting noise.}
 \eqn{2\theta}. Of two closer maxima, the more prominent one is kept.}
 
 \item{fit_top}{Fraction of the prominence, measured down from the top, used
-to locate the line. Use \code{0} to report the highest point instead.}
+to locate the line, from 0 to 0.5. Below half height a parabola no longer
+describes a line. Use \code{0} to report the highest point instead.}
 
 \item{curve_id}{Which curve to use when the record holds more than one.}
 }
@@ -59,6 +60,7 @@ pattern, so \code{\link[ggplot2:autoplot]{ggplot2::autoplot()}} can mark every l
 
 A parabola is fitted by least squares to the points around the highest one
 that lie within \code{fit_top} of the prominence, and its vertex is the position.
+The points stop at the lowest one before a neighboring line.
 With fewer than four such points, or a vertex outside them, the highest point
 is reported and \code{position_method} is \code{"highest point"}. In a finely sampled
 pattern that usually means a noise spike. Raise \code{min_prominence} to drop it.
