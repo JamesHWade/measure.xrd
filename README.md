@@ -26,6 +26,12 @@ lines
 autoplot(lines)
 ```
 
+![Measured powder pattern of silicon from 18 to 157 degrees two-theta. Eleven sharp lines rise above a flat background, each marked at its top.](man/figures/README-silicon.png)
+
+This is one NIST certification scan of silicon. All eleven lines are marked at
+the positions `xrd_lines()` reported. The square-root scale keeps the weak lines
+at high angles visible.
+
 The wavelength, its unit and the angle axis have to be declared. Nothing is
 guessed from the numbers. If the beam also held Cu Kα₂, declare it and each line
 is reported as resolved, overlapped or unresolved.
