@@ -1,8 +1,17 @@
 The files in inst/extdata (extdata/ in the installed package) contain data from
 the National Institute of Standards and Technology (NIST):
 
-  srm640f-silicon.csv  Diffraction Data for SRM 640f, doi:10.18434/M32251
-  srm660c-lab6.csv     Diffraction Data for SRM 660c, doi:10.18434/mds2-2315
+  srm640f-silicon.csv
+    Dataset:  Diffraction Data for SRM 640f, doi:10.18434/M32251
+    File:     cif_gen_20180612_073551.10.0.tan.cif
+    SHA-256:  fe9d7fbb914732fdcda8c87e979525142c5d35e31552c17c4c09b700112837d7
+
+  srm660c-lab6.csv
+    Dataset:  Diffraction Data for SRM 660c, doi:10.18434/mds2-2315
+    File:     660_cert_cif_mosaic_consensus_100a.cif
+    SHA-256:  0cad5db7735655e2f816ffdcecf04a2a1a9b912a23d323e78627812c15f98561
+
+The checksums are for the original NIST files, before conversion.
 
 This data was created by employees of the National Institute of Standards and
 Technology (NIST), an agency of the Federal Government. Pursuant to title 17
