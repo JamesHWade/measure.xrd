@@ -6,7 +6,7 @@
 \alias{measure.xrd-package}
 \title{measure.xrd: Powder Diffraction Extensions for the Measure Package}
 \description{
-Extends the 'measure' package to X-ray powder diffraction, such as finding the lines in a one-dimensional pattern and converting their positions to d-spacings.
+Extends the 'measure' package to X-ray powder diffraction. Finds the lines in a one-dimensional pattern, marks them on the measured data and converts their positions to first-order d-spacings. The wavelength, its unit and the angle convention must be declared, and lines that overlap or hide a second wavelength are reported as such.
 }
 \seealso{
 Useful links:
@@ -23,6 +23,11 @@ Useful links:
 Authors:
 \itemize{
   \item James Wade \email{6314313+JamesHWade@users.noreply.github.com} (\href{https://orcid.org/0000-0002-9740-1905}{ORCID}) [copyright holder]
+}
+
+Other contributors:
+\itemize{
+  \item National Institute of Standards and Technology (Measured patterns in inst/extdata) [data contributor]
 }
 
 }
