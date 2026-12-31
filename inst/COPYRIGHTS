@@ -1,0 +1,22 @@
+The files in inst/extdata (extdata/ in the installed package) contain data from
+the National Institute of Standards and Technology (NIST):
+
+  srm640f-silicon.csv  Diffraction Data for SRM 640f, doi:10.18434/M32251
+  srm660c-lab6.csv     Diffraction Data for SRM 660c, doi:10.18434/mds2-2315
+
+This data was created by employees of the National Institute of Standards and
+Technology (NIST), an agency of the Federal Government. Pursuant to title 17
+United States Code Section 105, works of NIST employees are not subject to
+copyright protection in the United States. This data may be subject to foreign
+copyright. NIST grants a worldwide, royalty-free right to copy, modify and
+distribute it: https://www.nist.gov/open/license
+
+The data is provided by NIST as a public service and is expressly provided "AS
+IS", without warranty of any kind.
+
+Changes made on 2026-12-31: the angle and measured intensity columns of one scan
+from each dataset were copied from CIF to CSV and renamed. The numbers are
+unchanged. The statistical weights and the profile calculated by NIST were left
+out. tools/nist/make-extdata.py in the source repository repeats the conversion.
+
+NIST does not endorse this package.

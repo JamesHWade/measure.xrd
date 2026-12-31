@@ -2,22 +2,38 @@ Package: measure.xrd
 Title: Powder Diffraction Extensions for the Measure Package
 Version: 0.0.0.9000
 Authors@R:
-    person("James", "Wade", , "6314313+JamesHWade@users.noreply.github.com",
-           role = c("aut", "cre", "cph"),
-           comment = c(ORCID = "0000-0002-9740-1905"))
-Description: Extends the 'measure' package to X-ray powder diffraction, such
-    as finding the lines in a one-dimensional pattern and converting their
-    positions to d-spacings.
+    c(person("James", "Wade", , "6314313+JamesHWade@users.noreply.github.com",
+             role = c("aut", "cre", "cph"),
+             comment = c(ORCID = "0000-0002-9740-1905")),
+      person("National Institute of Standards and Technology",
+             role = "dtc",
+             comment = "Measured patterns in inst/extdata"))
+Description: Extends the 'measure' package to X-ray powder diffraction. Finds
+    the lines in a one-dimensional pattern, marks them on the measured data
+    and converts their positions to first-order d-spacings. The wavelength,
+    its unit and the angle convention must be declared, and lines that overlap
+    or hide a second wavelength are reported as such.
 License: MIT + file LICENSE
+Copyright: See inst/COPYRIGHTS for the example data
 URL: https://jameshwade.github.io/measure.xrd/,
     https://github.com/JamesHWade/measure.xrd
 BugReports: https://github.com/JamesHWade/measure.xrd/issues
 Depends:
     R (>= 4.5.0)
 Imports:
-    measure (>= 0.0.1.9004)
+    cli,
+    generics,
+    ggplot2,
+    measure (>= 0.0.1.9004),
+    rlang,
+    tibble
 Suggests:
-    testthat (>= 3.0.0)
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    withr
+VignetteBuilder:
+    knitr
 Remotes:
     JamesHWade/measure
 Config/testthat/edition: 3
