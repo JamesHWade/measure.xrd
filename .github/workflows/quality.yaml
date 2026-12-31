@@ -1,0 +1,31 @@
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+name: Code quality
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: posit-dev/setup-air@v1
+        with:
+          version: "0.13.0"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install jarl
+        run: python -m pip install --disable-pip-version-check --no-input "jarl-linter==0.7.1"
+      - name: Check formatting
+        run: air format . --check
+      - name: Check lint
+        run: jarl check .

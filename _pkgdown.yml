@@ -1,0 +1,11 @@
+url: https://jameshwade.github.io/measure.xrd/
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#2F6F73"
+  light-switch: true
+
+home:
+  title: measure.xrd
+  description: Powder diffraction extensions for the measure package

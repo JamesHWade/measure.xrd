@@ -1,0 +1,16 @@
+^LICENSE\.md$
+^data-raw$
+^\.github$
+^codecov\.yml$
+^[.]?air[.]toml$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^doc$
+^Meta$
+^\.claude$
+^AGENTS\.md$
+^README\.Rmd$
+^README\.html$
+^[.]git$
+^tools$
