@@ -16,6 +16,10 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="articles/line-positions.html">How-to: measure line positions in a powder pattern</a></li>
+  </ul></li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json"></form></li>
@@ -48,8 +52,8 @@
 <li>Never guess the wavelength, its unit, or whether an angle is θ or 2θ, degrees or radians. Stop with an error when a declaration is missing.</li>
 <li>Report overlapped and unresolved lines as such. Do not drop them.</li>
 <li>An assignment by position is evidence for a candidate. Do not report it as an identified phase.</li>
-<li>Compare numerical results with an independent calculation or a certificate. State the tolerance before comparing.</li>
-<li>Each new claim, such as a line width, a lattice parameter or a phase, needs its own measured reference.</li>
+<li>Compare numerical results with an independent calculation or a certificate. State the tolerance before comparing. <code>tools/nist</code> shows how.</li>
+<li>Each new claim, such as a line width, a lattice parameter or a phase, needs its own measured reference. The files in <code>inst/extdata</code> only support line positions.</li>
 </ul></div>
 <div class="section level2">
 <h2 id="commands">Commands<a class="anchor" aria-label="anchor" href="#commands"></a></h2>
@@ -64,7 +68,7 @@
 <h2 id="workflow">Workflow<a class="anchor" aria-label="anchor" href="#workflow"></a></h2>
 <ul><li>Work on a branch in your own worktree. Only merge commits go to <code>main</code>.</li>
 <li>Write tests with testthat edition 3, and add a <code>NEWS.md</code> bullet for each change users will notice.</li>
-<li>List new exports in <code>_pkgdown.yml</code> once it has a reference section.</li>
+<li>List new exports in <code>_pkgdown.yml</code>.</li>
 <li>Examples should plot the signal behind a result, label units and set <code>fig.alt</code>.</li>
 <li>Check the license before adding measured data. Record its source, checksum and changes in the file and in <code>inst/COPYRIGHTS</code>.</li>
 <li>Open pull requests ready for review. The maintainer merges them.</li>

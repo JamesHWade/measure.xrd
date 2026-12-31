@@ -20,9 +20,11 @@ overlap.
 - An assignment by position is evidence for a candidate. Do not report
   it as an identified phase.
 - Compare numerical results with an independent calculation or a
-  certificate. State the tolerance before comparing.
+  certificate. State the tolerance before comparing. `tools/nist` shows
+  how.
 - Each new claim, such as a line width, a lattice parameter or a phase,
-  needs its own measured reference.
+  needs its own measured reference. The files in `inst/extdata` only
+  support line positions.
 
 ## Commands
 
@@ -44,7 +46,7 @@ jarl check .
   `main`.
 - Write tests with testthat edition 3, and add a `NEWS.md` bullet for
   each change users will notice.
-- List new exports in `_pkgdown.yml` once it has a reference section.
+- List new exports in `_pkgdown.yml`.
 - Examples should plot the signal behind a result, label units and set
   `fig.alt`.
 - Check the license before adding measured data. Record its source,

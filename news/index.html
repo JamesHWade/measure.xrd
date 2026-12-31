@@ -16,6 +16,10 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/line-positions.html">How-to: measure line positions in a powder pattern</a></li>
+  </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
@@ -40,7 +44,10 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.0.0.9000" id="measurexrd-0009000">measure.xrd 0.0.0.9000<a class="anchor" aria-label="anchor" href="#measurexrd-0009000"></a></h2>
-<ul><li>The package registers with measure as the X-ray diffraction pack.</li>
+<ul><li><p>New <code><a href="../reference/xrd_lines.html">xrd_lines()</a></code> finds the lines in a measured powder pattern and returns their positions, detection settings and first-order d-spacings. Lines that overlap or hide a second wavelength are marked. <code><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot()</a></code> shows every line on the original pattern (<a href="https://github.com/JamesHWade/measure.xrd/issues/1" class="external-link">#1</a>).</p></li>
+<li><p>New <code><a href="../reference/xrd_radiation.html">xrd_radiation()</a></code> declares the wavelength, its unit and the component. It has no defaults, and Cu Kα wavelengths are checked against published values. <code><a href="../reference/xrd_d_spacing.html">xrd_d_spacing()</a></code> converts angles with a declared axis and unit (<a href="https://github.com/JamesHWade/measure.xrd/issues/1" class="external-link">#1</a>).</p></li>
+<li><p><code><a href="../reference/xrd_example.html">xrd_example()</a></code> gives access to one measured pattern each of NIST SRM 640f silicon and SRM 660c lanthanum hexaboride (<a href="https://github.com/JamesHWade/measure.xrd/issues/1" class="external-link">#1</a>).</p></li>
+<li><p>The package registers with measure as the X-ray diffraction pack.</p></li>
 </ul></div>
   </main></div>
 

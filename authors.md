@@ -5,6 +5,10 @@
 - **James Wade**. Author, maintainer, copyright holder.
   [](https://orcid.org/0000-0002-9740-1905)
 
+- **National Institute of Standards and Technology**. Data
+  contributor.  
+  Measured patterns in inst/extdata
+
 ## Citation
 
 Source:
