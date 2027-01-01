@@ -18,12 +18,12 @@ Useful links:
 
 ## Author
 
-**Maintainer**: James Wade <6314313+JamesHWade@users.noreply.github.com>
+**Maintainer**: James Wade <github@jameshwade.com>
 ([ORCID](https://orcid.org/0000-0002-9740-1905)) \[copyright holder\]
 
 Authors:
 
-- James Wade <6314313+JamesHWade@users.noreply.github.com>
+- James Wade <github@jameshwade.com>
   ([ORCID](https://orcid.org/0000-0002-9740-1905)) \[copyright holder\]
 
 Other contributors:
